@@ -1,0 +1,2 @@
+.board-comments{position:absolute;z-index:4;top:12px;right:12px}
+@media(max-width:720px){.board-comments{top:7px;right:7px}}

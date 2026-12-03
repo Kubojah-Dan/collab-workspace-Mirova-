@@ -1,0 +1,46 @@
+{
+  "name": "@mirova/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hocuspocus/provider": "^3.2.3",
+    "@hookform/resolvers": "^7.0.10",
+    "@mirova/database": "workspace:*",
+    "@mirova/shared": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tiptap/extension-collaboration": "^3.0.7",
+    "@tiptap/extension-collaboration-caret": "^3.0.7",
+    "@tiptap/extension-placeholder": "^3.0.7",
+    "@tiptap/extension-underline": "^3.0.7",
+    "@tiptap/react": "^3.0.7",
+    "@tiptap/starter-kit": "^3.0.7",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.0.11",
+    "konva": "^10.12.0",
+    "lucide-react": "^1.87.0",
+    "next": "^15.3.3",
+    "pg": "^8.13.3",
+    "postcss": "^8.5.34",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.92.0",
+    "react-konva": "19.0.10",
+    "tailwindcss": "^4.3.5",
+    "y-indexeddb": "^9.0.12",
+    "y-prosemirror": "^1.3.7",
+    "yjs": "^13.6.27",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.3"
+  }
+}

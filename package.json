@@ -1,0 +1,17 @@
+{
+  "name": "mirova",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm -r build",
+    "start": "node scripts/with-env.mjs pnpm --parallel --filter @mirova/web --filter @mirova/sync start",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "db:migrate": "node scripts/with-env.mjs pnpm --filter @mirova/database db:migrate"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  }
+}

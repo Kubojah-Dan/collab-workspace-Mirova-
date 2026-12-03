@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mirova
+      POSTGRES_PASSWORD: mirova
+      POSTGRES_DB: mirova
+    ports:
+      - '5433:5432'
+    volumes:
+      - mirova-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mirova -d mirova']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  mirova-postgres:

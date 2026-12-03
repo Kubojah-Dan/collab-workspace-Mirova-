@@ -1,0 +1,30 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { ArrowRight, Check, FileText, History, LayoutDashboard, MessageCircle, MousePointer2, Pencil, Radio, ShieldCheck, Sparkles, Users, Wifi } from 'lucide-react';
+import { currentUser } from '@/lib/auth';
+import Brand from '@/components/brand';
+
+const features = [
+  { icon: Users, title: 'Real-time together', text: 'See edits, cursors, and presence live.' },
+  { icon: FileText, title: 'Docs & whiteboards', text: 'One workspace for every kind of thinking.' },
+  { icon: History, title: 'History you can trust', text: 'Checkpoint, compare, and restore anytime.' },
+  { icon: Wifi, title: 'Work offline', text: 'Keep creating. Your changes catch up later.' },
+  { icon: ShieldCheck, title: 'Sharing with control', text: 'Give every teammate the right access.' },
+];
+
+export default async function Home() {
+  if (await currentUser()) redirect('/dashboard');
+  return (
+    <main className="landing">
+      <header className="landing-nav"><Brand /><nav><a href="#product">Product</a><a href="#ways-to-work">Use cases</a><a href="#features">Features</a></nav><div className="landing-actions"><Link className="btn secondary" href="/login">Sign in</Link><Link className="btn" href="/register">Get started <ArrowRight size={16} /></Link></div></header>
+      <section className="hero" id="product">
+        <div className="hero-copy"><span className="eyebrow"><Sparkles size={14} /> A shared space for good ideas</span><h1>Bring your team’s <span>best ideas</span> to life.</h1><p>Think out loud, work things through, and make progress together. Mirova brings collaborative documents and infinite whiteboards into one calm, connected workspace.</p><div className="hero-actions"><Link className="btn btn-large" href="/register">Get started free <ArrowRight size={17} /></Link><a className="btn secondary btn-large" href="#ways-to-work">Explore Mirova <ArrowRight size={16} /></a></div><div className="hero-proof"><span className="avatar-stack"><i>D</i><i>N</i><i>K</i></span><span>Made for the way teams think together</span></div></div>
+        <div className="hero-art" aria-label="Illustration of a collaborative Mirova workspace"><div className="art-glow"/><div className="mock-board"><div className="mock-top"><Brand compact/><span>Product brainstorm <span className="saved-dot"/> Saved</span><div className="mock-avatars"><b>D</b><b>N</b><b>+2</b></div><button>Share</button></div><div className="mock-stage"><div className="mock-toolrail"><MousePointer2/><span>▱</span><span>T</span><Pencil/><MessageCircle/></div><div className="sticky sticky-purple">New ideas<br/>to explore</div><div className="sticky sticky-yellow">Let’s make<br/>something great</div><div className="sticky sticky-green">Team plan<br/>for next week</div><div className="idea-center"><Sparkles size={25}/><strong>Mirova</strong><span>shared thinking</span></div><svg className="idea-lines" viewBox="0 0 500 300" aria-hidden="true"><path d="M250 145 125 82M268 148 382 72M250 170 145 236M272 172 387 226"/></svg><span className="cursor-label cursor-one">Daniel</span><span className="cursor-label cursor-two">Nadish</span></div><div className="mock-foot"><span>⌕ &nbsp; 100%</span><span>↶ &nbsp; ↷</span><span>Canvas ready</span></div></div><div className="float-chip"><span className="chip-icon"><Radio size={16}/></span><span><strong>Everyone’s in sync</strong><small>Your ideas, together</small></span><span className="live-dot"/></div></div>
+      </section>
+      <section className="feature-strip" id="features">{features.map(({icon:Icon,title,text})=><article key={title}><span className="feature-icon"><Icon size={21}/></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</section>
+      <section className="work-section" id="ways-to-work"><div className="section-copy"><span className="eyebrow">One workspace, many ways to think</span><h2>From first thought<br/>to <span>finished work.</span></h2><p>Start with a blank page or a sprawling canvas. Bring your people in, find your flow, and keep every decision connected.</p><ul><li><Check/> Two powerful editors in one workspace</li><li><Check/> Live cursors and teammate presence</li><li><Check/> Checkpoints, history, and safe restore</li><li><Check/> Flexible roles and share links</li><li><Check/> Offline edits that sync when you return</li></ul><Link className="text-link" href="/register">Make space for your next idea <ArrowRight size={16}/></Link></div><div className="workspace-preview"><div className="preview-sidebar"><Brand compact/><span className="preview-label">Workspace</span><b>⌂ &nbsp; Home</b><span>▤ &nbsp; Documents</span><span>▦ &nbsp; Whiteboards</span><span>◷ &nbsp; Recent</span></div><div className="preview-main"><div className="preview-top"><span>Good morning, Daniel <span>✦</span></span><button>+ New</button></div><small>Continue where you left off.</small><div className="preview-cards"><div><FileText/><b>Project plan</b><small>Edited just now</small></div><div><LayoutDashboard/><b>Design board</b><small>Edited 10m ago</small></div><div><MessageCircle/><b>Research notes</b><small>Edited yesterday</small></div></div><h4>Recent pages</h4><div className="preview-row"><span className="mini-icon">▤</span><b>Spring launch plan</b><small>Document · 2m ago</small><i>D</i></div><div className="preview-row"><span className="mini-icon yellow">▦</span><b>Ideas to explore</b><small>Whiteboard · 18m ago</small><i>N</i></div><div className="preview-row"><span className="mini-icon green">▤</span><b>Team notes</b><small>Document · Yesterday</small><i>K</i></div></div></div></section>
+      <section className="closing-cta"><div className="cta-mark"><Brand/></div><div><h2>Ready to build together?</h2><p>Give your team a little more room to think.</p></div><Link className="btn cta-button" href="/register">Get started free <ArrowRight size={16}/></Link></section>
+      <footer className="landing-footer"><Brand compact/><span>Make room for good ideas.</span><span>© {new Date().getFullYear()} Mirova</span></footer>
+    </main>
+  );
+}

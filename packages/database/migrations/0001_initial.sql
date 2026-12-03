@@ -1,0 +1,16 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TYPE item_kind AS ENUM ('document', 'whiteboard');
+CREATE TYPE access_role AS ENUM ('owner', 'editor', 'commenter', 'viewer');
+CREATE TABLE users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), auth_subject text NOT NULL UNIQUE, display_name text NOT NULL, password_hash text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE workspaces (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE workspace_members (workspace_id uuid NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, role access_role NOT NULL, PRIMARY KEY (workspace_id, user_id));
+CREATE INDEX workspace_members_user ON workspace_members(user_id, workspace_id);
+CREATE TABLE items (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), workspace_id uuid REFERENCES workspaces(id) ON DELETE CASCADE, kind item_kind NOT NULL, title text NOT NULL, active_generation integer NOT NULL DEFAULT 1 CHECK (active_generation > 0), created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), deleted_at timestamptz);
+CREATE INDEX items_workspace_list ON items(workspace_id, created_at DESC) WHERE deleted_at IS NULL;
+CREATE INDEX items_creator_list ON items(created_by, created_at DESC) WHERE deleted_at IS NULL;
+CREATE TABLE item_acl (item_id uuid NOT NULL REFERENCES items(id) ON DELETE CASCADE, user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE, role access_role NOT NULL CHECK (role <> 'owner'), PRIMARY KEY (item_id, user_id));
+CREATE INDEX item_acl_user ON item_acl(user_id, item_id);
+CREATE TABLE item_states (item_id uuid NOT NULL REFERENCES items(id) ON DELETE CASCADE, generation integer NOT NULL CHECK (generation > 0), schema_version integer NOT NULL CHECK (schema_version > 0), y_state bytea NOT NULL, saved_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (item_id, generation));
+ALTER TABLE items ADD CONSTRAINT active_item_state_fk FOREIGN KEY (id, active_generation) REFERENCES item_states(item_id, generation) DEFERRABLE INITIALLY DEFERRED;
+CREATE TABLE item_versions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), item_id uuid NOT NULL, generation integer NOT NULL, schema_version integer NOT NULL CHECK (schema_version > 0), label text NOT NULL, y_state bytea NOT NULL, created_by uuid NOT NULL REFERENCES users(id), created_at timestamptz NOT NULL DEFAULT now(), FOREIGN KEY (item_id, generation) REFERENCES item_states(item_id, generation) ON DELETE CASCADE);
+CREATE INDEX item_version_timeline ON item_versions(item_id, created_at DESC);

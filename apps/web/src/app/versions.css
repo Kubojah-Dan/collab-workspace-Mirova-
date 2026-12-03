@@ -1,0 +1,44 @@
+.versions-widget { position: relative; }
+.versions-popover { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(460px, calc(100vw - 24px)); max-height: min(72vh, 700px); overflow: auto; display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 18px 50px #19251b24; }
+.versions-heading { display: flex; align-items: center; justify-content: space-between; font-family: Georgia, serif; font-size: 19px; }
+.versions-heading button { border: 0; background: transparent; font-size: 22px; cursor: pointer; }
+.version-list { display: grid; gap: 10px; }
+.version-row { display: grid; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.version-row .muted { margin-top: 4px; font-size: 11px; }
+.version-actions { display: flex; gap: 6px; }
+.version-actions .btn { padding: 7px 10px; font-size: 12px; }
+.version-preview { max-height: 260px; overflow: auto; padding: 10px; border-radius: 7px; background: #f5f6f2; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+.form-error { color: #a33; font-size: 13px; }
+.dialog-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 16px; background: #17201960; }
+.share-dialog { width: min(560px,100%); max-height: 86vh; overflow: auto; display: grid; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 24px 80px #1118; }
+.share-form { display: grid; grid-template-columns: 1fr 130px auto; align-items: start; gap: 8px; }
+.share-search-wrap { position: relative; }
+.share-role { padding: 9px; }
+.share-suggestions { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; display: grid; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: 0 8px 24px #1112; }
+.share-suggestions button { display: grid; gap: 3px; padding: 10px; border: 0; background: white; text-align: left; cursor: pointer; }
+.share-suggestions button:hover { background: #f4f6f2; }
+.share-suggestions span,.share-row .muted { color: var(--muted); font-size: 11px; }
+.share-invite { display: grid; gap: 8px; }
+.invite-copy { display: flex; gap: 6px; }
+.share-subheading { margin: 0; font-family: Georgia,serif; font-weight: 400; }
+.share-list { display: grid; gap: 10px; }
+.share-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.share-role-select { border: 1px solid var(--line); border-radius: 6px; padding: 7px; background: white; }
+.link-button { border: 0; background: transparent; color: #a33; cursor: pointer; font-size: 12px; }
+@media (max-width: 580px) { .share-form { grid-template-columns: 1fr; } .share-row { grid-template-columns: 1fr auto; } .share-row .link-button { justify-self: end; } }
+.comments-widget { position: relative; }
+.comments-panel { position: fixed; z-index: 25; top: 78px; right: 18px; bottom: 18px; width: min(390px,calc(100vw - 24px)); display: flex; flex-direction: column; gap: 12px; overflow: auto; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 16px 48px #19251b22; }
+.comment-compose { display: grid; gap: 8px; }
+.comment-compose textarea { resize: vertical; }
+.comment-thread-list { display: grid; gap: 12px; }
+.comment-thread { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.comment-thread.resolved { opacity: .72; background: #f7f8f5; }
+.comment-anchor { padding: 7px; border-left: 3px solid #9bad9b; background: #f4f6f2; color: var(--muted); font-size: 11px; }
+.comment-entry { padding-top: 4px; }
+.comment-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+.comment-meta span,.comment-entry small { color: var(--muted); font-size: 10px; }
+.comment-entry p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.comment-thread-actions { display: flex; justify-content: flex-end; }
+.comment-reply { display: flex; gap: 6px; }
+.comment-reply .input { min-width: 0; padding: 8px; }
+.comment-reply .btn { padding: 8px; }
